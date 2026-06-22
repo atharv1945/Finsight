@@ -95,7 +95,8 @@ class EmbeddingManager:
         # Belt-and-suspenders normalisation (ST already normalises above)
         norms = np.linalg.norm(vectors, axis=1, keepdims=True)
         norms = np.where(norms == 0, 1.0, norms)
-        vectors = vectors / norms
+        vectors /= norms  # CR-FIX: antipattern-embeddings-98 use augmented assign '/='
+
 
         logger.debug("Encoded %d texts → shape %s", len(texts), vectors.shape)
         return vectors

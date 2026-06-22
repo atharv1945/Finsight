@@ -27,10 +27,11 @@ from __future__ import annotations
 
 import json
 import logging
+import logging.handlers  # CR-FIX: antipattern-agent-78 move to top-level import block
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Annotated, Any, Optional
+from typing import Any, Optional  # CR-FIX: dead_code-agent-33 remove unused 'Annotated'
 
 # ---------------------------------------------------------------------------
 # LangGraph / LangChain imports
@@ -75,7 +76,6 @@ def _get_audit_logger() -> logging.Logger:
     return _audit_logger
 
 
-import logging.handlers  # noqa: E402 — needed after _get_audit_logger definition
 
 
 def _audit(tool_name: str, inputs_summary: str) -> None:

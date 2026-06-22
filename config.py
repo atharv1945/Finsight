@@ -88,13 +88,13 @@ def _build_config() -> Config:
 
     try:
         max_filings = int(_optional("MAX_FILINGS_PER_SESSION", "10"))
-    except ValueError:
-        raise ValueError("[FinSight] MAX_FILINGS_PER_SESSION must be an integer.")
+    except ValueError as exc:  # CR-FIX: antipattern-config-92 raise-missing-from
+        raise ValueError("[FinSight] MAX_FILINGS_PER_SESSION must be an integer.") from exc
 
     try:
         cache_ttl = int(_optional("CACHE_TTL_HOURS", "24"))
-    except ValueError:
-        raise ValueError("[FinSight] CACHE_TTL_HOURS must be an integer.")
+    except ValueError as exc:  # CR-FIX: antipattern-config-97 raise-missing-from
+        raise ValueError("[FinSight] CACHE_TTL_HOURS must be an integer.") from exc
 
     config = Config(
         openai_api_key=openai_api_key,

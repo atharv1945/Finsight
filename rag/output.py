@@ -44,15 +44,16 @@ try:
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-    from reportlab.lib.units import inch
+    # CR-FIX: dead_code-output-47 remove unused 'inch' import
     from reportlab.platypus import (
         SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable,
     )
-    from reportlab.platypus.flowables import Flowable
+    # CR-FIX: dead_code-output-51 remove unused 'Flowable' import
     from reportlab.graphics.shapes import Drawing, Rect, String
     _REPORTLAB_OK = True
 except ImportError:
     _REPORTLAB_OK = False
+
     logger.warning("ReportLab not installed — PDF export unavailable.")
 
 # ─────────────────────────────────────────────────────────────────────────────

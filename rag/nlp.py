@@ -92,11 +92,12 @@ class FinancialNLPEngine:
             logger.info("Loading spaCy model: %s", _SPACY_MODEL)
             try:
                 self._spacy_nlp = spacy.load(_SPACY_MODEL)
-            except OSError:
+            except OSError as exc:  # CR-FIX: antipattern-nlp-96 raise-missing-from
                 raise RuntimeError(
                     f"spaCy model '{_SPACY_MODEL}' not found. "
                     f"Run: python -m spacy download {_SPACY_MODEL}"
-                )
+                ) from exc
+
             logger.info("spaCy model loaded.")
         return self._spacy_nlp
 
